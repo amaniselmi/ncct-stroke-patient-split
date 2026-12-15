@@ -216,17 +216,22 @@ def nearest_neighbor(cfg_pat, cfg_img):
     im = S.image_folds(cfg_img)
     c["fold_img"] = c.path.map(key).map(dict(zip(im.path.map(key), im.fold)))
     assert c.fold_pat.notna().all() and c.fold_img.notna().all(), "feature rows do not match the folds"
+    cv = S.patient_folds(cfg_pat).set_index("patient_group")
+    thin = c.patient_group.map(cv.stratum).str.contains("thin").values
     rows = []
     for col, nm in [("fold_img", "image-level folds"), ("fold_pat", "patient-level folds")]:
-        same, pred = np.zeros(len(c), bool), np.zeros(len(c), int)
+        same, pred, sim = np.zeros(len(c), bool), np.zeros(len(c), int), np.zeros(len(c))
         f = c[col].values.astype(int); g = c.patient_group.values; y = c.label.values.astype(int)
         for k in np.unique(f):
             te, tr = np.flatnonzero(f == k), np.flatnonzero(f != k)
-            nn = tr[np.argmax(Fl[te] @ Fl[tr].T, axis=1)]
-            same[te] = g[nn] == g[te]; pred[te] = y[nn]
-        rows.append({"folds": nm, "slices": len(c),
-                     "nearest training slice from the same patient": f"{100 * same.mean():.1f}%",
-                     "nearest-neighbor slice macro F1": f"{thr_metrics(y, pred)['macro F1']:.3f}"})
+            S_ = Fl[te] @ Fl[tr].T
+            j = np.argmax(S_, axis=1); nn = tr[j]
+            same[te] = g[nn] == g[te]; pred[te] = y[nn]; sim[te] = S_[np.arange(len(te)), j]
+        for part, m in [("all", np.ones(len(c), bool)), ("thick", ~thin), ("thin", thin)]:
+            rows.append({"folds": nm, "protocol": part, "slices": int(m.sum()),
+                         "nearest training slice from the same patient": f"{100 * same[m].mean():.1f}%",
+                         "median cosine similarity [IQR]": f"{np.median(sim[m]):.3f} [{np.percentile(sim[m], 25):.3f}, {np.percentile(sim[m], 75):.3f}]",
+                         "nearest-neighbor slice macro F1": f"{thr_metrics(y[m], pred[m])['macro F1']:.3f}"})
     return pd.DataFrame(rows)
 
 

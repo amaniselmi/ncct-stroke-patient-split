@@ -54,7 +54,8 @@ We trained the **same model, on the same patients, with the same seeds**, and ch
 | `split_comparison.py` | Patient-level versus image-level split, four backbones, three partitions |
 | `patient_stats.py` | Patient-level AUC with CIs, DeLong tests, patient rules, protocols, slice-count baseline, slabs, MIL, nearest-neighbor analysis |
 | `pretraining.py` | ImageNet, RadImageNet and TEKNOFEST starting weights |
-| `external_test.py` | CPAISD results |
+| `external_full.py` | Predictions of the saved models on the complete CPAISD scans |
+| `external_test.py` | CPAISD results (complete scans, ensembles, location of the detections) |
 | `hospital_test.py` | Do CAULE and CPAISD differ on slices without a lesion? |
 | `replication.py` | Four-class results: published image-level protocol and patient-level cross-validation |
 | `analysis_utils.py`, `evaluate.py` | Shared metrics, adjacency rule and patient bootstrap |
@@ -119,7 +120,7 @@ python slice_study.py train --config split_image_densenet121       # image-level
 ```
 
 The same command with the other configs gives the other backbones (`split_*_resnet50`, `split_*_resnet18`,
-`split_*_efficientnet_b0`), the repeated partitions (`partition100_*`, `partition200_*`), the starting weights
+`split_*_efficientnet_b0`), the extra fold assignments (`partition100_*`, `partition200_*`), the starting weights
 (`start_densenet121`, `start_resnet50`) and the thick-like slabs (`slabs_densenet121`).
 
 **4. MIL**
@@ -143,6 +144,7 @@ python train.py fourclass   --config fourclass_patient
 python split_comparison.py
 python patient_stats.py
 python pretraining.py
+python external_full.py
 python external_test.py
 python hospital_test.py
 python replication.py --config fourclass_image_replication
