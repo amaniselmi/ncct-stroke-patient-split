@@ -162,11 +162,11 @@ python replication.py --config fourclass_patient
 
 ## Citation
 
-The paper is under review. Until it is published, please cite this repository:
+Until the paper is published, please cite this repository:
 
 ```bibtex
 @software{selmi2026ncctsplit,
-  author = {Selmi, Amani and Ben Hadj-Alouane, Nejib and Turki-Hadj Alouane, Monia},
+  author = {Selmi, Amani and Ben Hadj-Alouane, Nejib and Turki-Hadj Alouane, Monia and Jemai, Abderrazzak},
   title  = {Patient-level splitting and external testing for ischemic stroke detection on NCCT},
   year   = {2026},
   url    = {https://github.com/amaniselmi/ncct-stroke-patient-split}

@@ -4,10 +4,13 @@ title: "Code for: The impact of patient-level data splitting and external testin
 authors:
   - family-names: Selmi
     given-names: Amani
-    affiliation: "SERCOM Laboratory, Tunisia Polytechnic School, University of Carthage"
+    affiliation: "SERCOM-Lab., Tunisia Polytechnic School, Carthage University"
   - family-names: Ben Hadj-Alouane
     given-names: Nejib
   - family-names: Turki-Hadj Alouane
     given-names: Monia
+  - family-names: Jemai
+    given-names: Abderrazzak
+    affiliation: "SERCOM-Lab., Tunisia Polytechnic School, Carthage University"
 license: MIT
 type: software
