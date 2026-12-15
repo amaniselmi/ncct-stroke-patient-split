@@ -4,7 +4,9 @@ Patient-level results of DenseNet121 on the 79 CAULE patients (no training):
     and sensitivity, specificity, balanced accuracy and macro F1 at the fixed threshold of 0.5 (mean over seeds);
   - slice model with the patient-level split, the image-level split and on thick-like slabs; the number of slices
     alone (logistic regression, same folds); the four MIL poolings;
-  - paired AUC differences (patient bootstrap) with the DeLong test;
+  - paired AUC differences (patient bootstrap) with the DeLong test, and the paired specificity and sensitivity
+    differences at 0.5 between MIL with mean pooling and the slice model;
+  - ROC curves of the seed-averaged patient scores (outputs/figures/fig_roc.tif / .pdf / .png);
   - the patient rules applied to the slice probabilities (adjacency, maximum, top-3 mean, mean of all slices);
   - results by acquisition protocol (thick- and thin-slice scans);
   - nearest-neighbor analysis: with frozen features (features.py), how often the most similar training slice of a
@@ -107,6 +109,50 @@ def compare(n1, s1, n2, s2, y, B):
             "95% CI": f"[{np.percentile(d, 2.5):+.3f}, {np.percentile(d, 97.5):+.3f}]", "DeLong p": f"{p:.4f}"}
 
 
+def threshold_diff(n1, t1, n2, t2, B):
+    """Paired difference of sensitivity and specificity at 0.5 (mean over seeds), 95% CI by resampling patients."""
+    y = t1[0].label.values.astype(int)
+    P1 = np.vstack([(t.score.values >= THR) for t in t1]).astype(int)
+    P2 = np.vstack([(t.score.values >= THR) for t in t2]).astype(int)
+
+    def se_sp(P, idx):
+        yy, pp = y[idx], P[:, idx]
+        return (pp[:, yy == 1].mean(1).mean(), (1 - pp[:, yy == 0]).mean(1).mean())
+    full = np.subtract(se_sp(P1, np.arange(len(y))), se_sp(P2, np.arange(len(y))))
+    bt = np.array([np.subtract(se_sp(P1, b), se_sp(P2, b)) for b in B if y[b].min() != y[b].max()])
+    out = []
+    for j, m in enumerate(["sensitivity", "specificity"]):
+        lo, hi = np.percentile(bt[:, j], [2.5, 97.5])
+        out.append({"comparison": f"{n1} - {n2}", "metric": m, "difference": f"{full[j]:+.3f}",
+                    "95% CI": f"[{lo:+.3f}, {hi:+.3f}]"})
+    return out
+
+
+def roc_figure(curves, y, path="outputs/figures/fig_roc"):
+    """ROC curves of seed-averaged patient scores; legend gives AUC [95% CI]. 84 mm wide, 300 dpi."""
+    import os
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from sklearn.metrics import roc_curve
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    plt.rcParams.update({"font.size": 7, "font.family": "DejaVu Sans"})
+    fig, ax = plt.subplots(figsize=(84 / 25.4, 95 / 25.4))
+    styles = [("-", "#0072B2"), ("--", "#D55E00"), ("-.", "#009E73"), (":", "#555555")]
+    for (label, s, ci), (ls, col) in zip(curves, styles):
+        fpr, tpr, _ = roc_curve(y, s)
+        a, lo, hi = [float(v) for v in ci.replace("[", "").replace("]", "").replace(",", "").split()]
+        ax.plot(fpr, tpr, ls, color=col, lw=1.2, label=f"{label}: AUC {a:.2f} ({lo:.2f}\u2013{hi:.2f})")
+    ax.plot([0, 1], [0, 1], color="0.75", lw=0.6)
+    ax.set_xlabel("1 \u2212 specificity"); ax.set_ylabel("Sensitivity")
+    ax.set_xlim(0, 1); ax.set_ylim(0, 1.01); ax.set_aspect("equal")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.17), frameon=False, fontsize=6, ncol=1)
+    fig.tight_layout()
+    fig.savefig(path + ".tif", dpi=300, pil_kwargs={"compression": "tiff_lzw"})
+    fig.savefig(path + ".pdf"); fig.savefig(path + ".png", dpi=300)
+    print(f"ROC figure saved: {path}.tif / .pdf / .png")
+
+
 def protocol_rows(name, tabs, protocol):
     out = []
     for prot in ["thick", "thin"]:
@@ -196,6 +242,7 @@ def main():
                         "thin", "thick")
 
     rows, prot, comp = [], [], []
+    thr_comp, curves_mil = None, None
     r, y, s_pat, t_pat = summarise("Slice model, patient-level split", pat_runs, pats, B); rows.append(r)
     prot += protocol_rows("Slice model, patient-level split", t_pat, protocol)
     r, _, s_img, t_img = summarise("Slice model, image-level split", img_runs, pats, B); rows.append(r)
@@ -216,11 +263,23 @@ def main():
         comp.append(compare(name, s, "slice model", s_pat, y, B))
         if pooling == "mean":
             prot += protocol_rows(name, t, protocol)
+            thr_comp = threshold_diff(name, t, "slice model", t_pat, B)
+            curves_mil = ("MIL, mean pooling", s, r["patient AUC [95% CI]"])
 
     print("===== 79 CAULE patients, DenseNet121, threshold 0.5 =====")
     print(pd.DataFrame(rows).to_string(index=False))
     print("\n===== paired AUC differences (patient bootstrap) and DeLong test =====")
     print(pd.DataFrame(comp).to_string(index=False))
+    if thr_comp:
+        print("\n===== paired differences at the threshold 0.5 (mean over seeds, patient bootstrap) =====")
+        print(pd.DataFrame(thr_comp).to_string(index=False))
+    ci = {r["model"]: r["patient AUC [95% CI]"] for r in rows if "patient AUC [95% CI]" in r}
+    curves = [("Slice model, patient-level split", s_pat, ci["Slice model, patient-level split"]),
+              ("Slice model, image-level split", s_img, ci["Slice model, image-level split"])]
+    if curves_mil:
+        curves.append(curves_mil)
+    curves.append(("Number of slices only", s_cnt, ci["Number of slices only"]))
+    roc_figure(curves, y)
     print("\n===== patient rules on the slice probabilities (patient-level split) =====")
     print(rules({s: r["slices"] for s, r in pat_runs.items()}, pats).to_string(index=False))
     print("\n===== by acquisition protocol =====")
