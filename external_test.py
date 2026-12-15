@@ -6,7 +6,8 @@ selection). Every fold and seed model (25 per model) predicts the complete scans
   patient level, on the complete scans (no slice removed on the basis of the annotation):
       share of the stroke patients detected (slice models: adjacency rule). For each patient, the share of the 25
       models that detect it; mean over patients = sensitivity, 95% CI by resampling the patients;
-      location: share of the detections in which a positive pair of adjacent slices touches a slice with core;
+      location: share of the detections in which a positive pair of adjacent slices touches a slice with core
+      (and a slice with any annotated lesion, core or penumbra);
       ensemble: the 25 models' probabilities are averaged per slice (MIL: per patient), the same rule is applied
       at 0.5, and the sensitivity of this ensemble is given with a 95% Wilson confidence interval.
 
@@ -50,15 +51,17 @@ def slice_scores(g):
 
 def adjacency_with_location(g):
     """Adjacency rule on the complete scan: detected = two neighboring slices both >= 0.5; on_core = at least one
-    such positive pair contains a slice with an ischemic core."""
+    such positive pair contains a slice with an ischemic core; on_lesion = with core or penumbra (main == 0)."""
     g = g.assign(scan=g.path.map(M.scan_id), slice_no=g.path.map(M.slice_number)).sort_values(
         ["patient_group", "scan", "slice_no"])
     pos = (g.prob_stroke >= 0.5).values; core = g.core.values.astype(bool)
+    lesion = core | (g.main.values == 0) if "main" in g else core
     same = np.r_[False, g.scan.values[1:] == g.scan.values[:-1]]
     pair = np.r_[False, pos[1:] & pos[:-1]] & same
     touch = pair & np.r_[False, core[1:] | core[:-1]]
-    t = g.assign(pair=pair, touch=touch).groupby("patient_group")[["pair", "touch"]].any()
-    return t.pair.astype(int), t.touch.astype(int)
+    touch_l = pair & np.r_[False, lesion[1:] | lesion[:-1]]
+    t = g.assign(pair=pair, touch=touch, touch_l=touch_l).groupby("patient_group")[["pair", "touch", "touch_l"]].any()
+    return t.pair.astype(int), (t.touch.astype(int), t.touch_l.astype(int))
 
 
 def summary(name, detections, rng, ens, slice_rows=None, touches=None):
@@ -74,8 +77,10 @@ def summary(name, detections, rng, ens, slice_rows=None, touches=None):
                 "95% CI": f"[{np.percentile(boots, 2.5):.3f}, {np.percentile(boots, 97.5):.3f}]",
                 "ensemble detected": f"{k} / {n}", "ensemble sensitivity [Wilson 95% CI]": f"{k / n:.3f} [{lo:.3f}, {hi:.3f}]"})
     if touches:
-        det = mat.sum(); tch = pd.concat(touches, axis=1).fillna(0).values.sum()
-        row["detections touching the core"] = f"{100 * tch / det:.1f}%"
+        det = mat.sum()
+        for j, nm in [(0, "core"), (1, "any lesion")]:
+            tch = pd.concat([t[j] for t in touches], axis=1).fillna(0).values.sum()
+            row[f"detections touching {nm}"] = f"{100 * tch / det:.1f}%"
     return row
 
 
@@ -89,7 +94,7 @@ def main():
         runs = full_runs(cfg, dirs)
         loc = [adjacency_with_location(g) for g in runs]
         ens_p = pd.concat(runs).groupby(["patient_group", "path"], as_index=False).agg(
-            prob_stroke=("prob_stroke", "mean"), core=("core", "first"))
+            prob_stroke=("prob_stroke", "mean"), core=("core", "first"), main=("main", "first"))
         ens = adjacency_with_location(ens_p)[0]
         rows.append(summary(f"{bb}, slice model", [d for d, _ in loc], rng, ens,
                             [slice_scores(g) for g in runs], [t for _, t in loc]))
