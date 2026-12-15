@@ -2,7 +2,7 @@
 
 <p align="center">
   Code for the paper <em>"The impact of patient-level data splitting and external testing on deep learning
-  performance for ischemic stroke detection on non-contrast CT"</em> (under review).
+  performance for ischemic stroke detection on non-contrast CT"</em>.
 </p>
 
 <p align="center">
@@ -10,6 +10,7 @@
   <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
   <img alt="Data" src="https://img.shields.io/badge/data-public%20(Zenodo)-1682D4">
+  <a href="https://doi.org/10.5281/zenodo.25241999"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25241999.svg"></a>
 </p>
 
 ---
@@ -169,7 +170,8 @@ Until the paper is published, please cite this repository:
   author = {Selmi, Amani and Ben Hadj-Alouane, Nejib and Turki-Hadj Alouane, Monia and Jemai, Abderrazzak},
   title  = {Patient-level splitting and external testing for ischemic stroke detection on NCCT},
   year   = {2026},
-  url    = {https://github.com/amaniselmi/ncct-stroke-patient-split}
+  url    = {https://github.com/amaniselmi/ncct-stroke-patient-split},
+  doi    = {10.5281/zenodo.25241999}
 }
 ```
 
