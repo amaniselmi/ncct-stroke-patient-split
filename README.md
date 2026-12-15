@@ -33,11 +33,13 @@ We trained the **same model, on the same patients, with the same seeds**, and ch
 | Slice-level macro F1 | 0.70 | 0.94 |
 | Test slices whose most similar training slice is from the same patient | 0% | 68% |
 
-- The inflation was clear for **four backbones** (DenseNet121, ResNet50, ResNet18, EfficientNet-B0) and on
-  **three fold partitions**.
-- **Multiple-instance learning** (MIL) reached a patient-level AUC of 0.75 to 0.78, not different from the slice model.
-- The **number of slices alone** reached an AUC of only 0.60, so scan length is not a shortcut.
-- On **CPAISD**, a dataset from another hospital, the models detected 58% to 84% of the stroke patients.
+- The inflation was significant for **four backbones** (DenseNet121, ResNet50, ResNet18, EfficientNet-B0), and on
+  **three fold assignments** for DenseNet121 and ResNet50. It came mainly from thin-slice scans, whose adjacent slices
+  are almost copies.
+- **Multiple-instance learning** (MIL) reached a patient-level AUC of 0.75 to 0.78, not significantly different from the slice model.
+- The **number of slices alone** reached an AUC of only 0.60.
+- On **CPAISD**, a dataset from another hospital (stroke patients only), single models detected 63% to 88% of the
+  patients on the complete scans, but fewer than half of the slice-model detections touched the ischemic core.
 
 ## Repository
 
@@ -160,8 +162,9 @@ python replication.py --config fourclass_patient
   probability of at least 0.5. The threshold of 0.5 was fixed before the experiments.
 - **Statistics:** patient-level AUC with a 95% CI (bootstrap over patients, 2,000 resamples, scores averaged over
   five seeds), paired bootstrap differences and the DeLong test.
-- **External test:** the models trained on CAULE predict CPAISD without any change. CPAISD is never used for
-  training, model selection or the choice of the threshold.
+- **External test:** the models trained on CAULE predict the complete CPAISD scans without any change. CPAISD is never
+  used for training, model selection or the choice of the threshold, and its annotation is never used to select
+  the slices a model sees.
 
 ## Citation
 
