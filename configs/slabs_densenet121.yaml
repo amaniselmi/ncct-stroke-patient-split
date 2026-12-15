@@ -1,0 +1,12 @@
+# DenseNet121 slice model on thick-like slabs (slabs.py): thin-slice scans averaged into slabs of about four slices; same folds and seeds.
+base_config: base
+image:
+  input: straightened
+x:
+  split_unit: patient
+  split_seed: 42
+  n_folds: 5
+  val_fraction: 0.125
+  seeds: [0, 1, 2, 3, 4]
+  externals: []
+  caule_manifest: caule_manifest_slabs.csv

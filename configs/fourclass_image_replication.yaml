@@ -1,0 +1,12 @@
+# Replication of the published image-level protocol of the dataset authors: four classes, image-level stratified
+# split 80 / 20 then 20% of the training images for validation (about 64 / 16 / 20), 128 x 128 px, DenseNet121
+# from ImageNet, 5 training seeds. Run with `python train.py replication`.
+base_config: base
+task: four_class
+paths:
+  runs_name: fourclass_image_replication
+  results_name: results_fourclass_image_replication
+image:
+  size: 128
+training:
+  starts: [I]

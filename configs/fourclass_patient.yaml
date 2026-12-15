@@ -1,0 +1,10 @@
+# Four-class task of the dataset authors (no stroke, anterior ischemic, posterior ischemic, hemorrhagic) with
+# patient-level 5-fold cross-validation (folds of data.py).
+base_config: base
+task: four_class
+paths:
+  runs_name: fourclass_patient
+  results_name: results_fourclass_patient
+  pretrain_runs: teknofest_densenet121     # reuse the TEKNOFEST checkpoints
+training:
+  starts: [I, R, IT, RT]

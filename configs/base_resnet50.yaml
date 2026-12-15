@@ -1,0 +1,7 @@
+# ResNet50 version of base.yaml.
+base_config: base
+model: resnet50
+paths:
+  runs_name: teknofest_resnet50
+weights:
+  radimagenet_resnet50: weights/radimagenet_resnet50_features.pt

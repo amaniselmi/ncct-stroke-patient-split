@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Code for: The impact of patient-level data splitting and external testing on deep learning performance for ischemic stroke detection on non-contrast CT"
+authors:
+  - family-names: Selmi
+    given-names: Amani
+    affiliation: "SERCOM Laboratory, Tunisia Polytechnic School, University of Carthage"
+  - family-names: Ben Hadj-Alouane
+    given-names: Nejib
+  - family-names: Turki-Hadj Alouane
+    given-names: Monia
+license: MIT
+type: software

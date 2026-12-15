@@ -1,0 +1,11 @@
+# ResNet18 slice model, PATIENT-level 5-fold split, 5 seeds; every fold model also predicts CPAISD.
+base_config: base_resnet18
+image:
+  input: straightened
+x:
+  split_unit: patient
+  split_seed: 42
+  n_folds: 5
+  val_fraction: 0.125
+  seeds: [0, 1, 2, 3, 4]
+  externals: [cpaisd]

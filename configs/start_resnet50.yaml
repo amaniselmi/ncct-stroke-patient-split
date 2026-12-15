@@ -1,0 +1,12 @@
+# Starting weights for ResNet50: ImageNet (I) and RadImageNet (R), without TEKNOFEST; same folds and seeds as split_patient_resnet50.
+base_config: base_resnet50
+image:
+  input: straightened
+x:
+  split_unit: patient
+  split_seed: 42
+  n_folds: 5
+  val_fraction: 0.125
+  seeds: [0, 1, 2, 3, 4]
+  externals: []
+  starts: [I, R]

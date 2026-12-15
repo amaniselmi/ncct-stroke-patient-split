@@ -1,0 +1,13 @@
+# Python 3.11 or newer. Install the PyTorch build that matches your CUDA version first (https://pytorch.org).
+torch>=2.1
+torchvision>=0.16
+numpy
+pandas
+scipy
+scikit-learn
+scikit-image
+pillow
+pydicom
+matplotlib
+pyyaml
+openpyxl

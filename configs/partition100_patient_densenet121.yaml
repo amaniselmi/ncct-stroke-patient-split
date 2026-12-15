@@ -1,0 +1,11 @@
+# Repeated fold partition (split_seed 100): DenseNet121, patient-level split, 3 seeds.
+base_config: base
+image:
+  input: straightened
+x:
+  split_unit: patient
+  split_seed: 100
+  n_folds: 5
+  val_fraction: 0.125
+  seeds: [0, 1, 2]
+  externals: []

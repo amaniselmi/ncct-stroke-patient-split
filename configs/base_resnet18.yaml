@@ -1,0 +1,10 @@
+# ResNet18 version of base.yaml (ImageNet start only: no RadImageNet weights).
+base_config: base
+model: resnet18
+paths:
+  runs_name: teknofest_resnet18
+training:
+  lr: {imagenet: 1.0e-4}
+lr_check:
+  inits: [imagenet]
+  extend: {imagenet: [3.0e-5, 1.0e-5]}

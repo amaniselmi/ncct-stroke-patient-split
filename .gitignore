@@ -1,0 +1,11 @@
+# data, weights and results are never stored in this repository
+data/
+weights/
+outputs/
+*.pt
+*.npy
+*.npz
+*.log
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

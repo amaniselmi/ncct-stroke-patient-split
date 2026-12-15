@@ -1,0 +1,18 @@
+# Multiple-instance learning (mil_study.py): DenseNet121 (ImageNet -> TEKNOFEST) trained end to end with mean, max,
+# top-3 or attention pooling. Same 79 patients, folds and seeds as split_patient_densenet121.
+base_config: base
+x:
+  split_unit: patient
+  split_seed: 42
+  n_folds: 5
+  val_fraction: 0.125
+  seeds: [0, 1, 2, 3, 4]
+mil:
+  hidden: 256            # attention network
+  dropout: 0.3
+  lr: 1.0e-4             # pooling and head
+  lr_backbone: 1.0e-5    # DenseNet121
+  weight_decay: 1.0e-4
+  max_epochs: 50
+  patience: 10           # early stopping on validation macro F1
+  chunk: 32              # slices per forward pass (gradient checkpointing)

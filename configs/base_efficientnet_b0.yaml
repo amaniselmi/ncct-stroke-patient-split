@@ -1,0 +1,10 @@
+# EfficientNet-B0 version of base.yaml (ImageNet start only: no RadImageNet weights).
+base_config: base
+model: efficientnet_b0
+paths:
+  runs_name: teknofest_efficientnet_b0
+training:
+  lr: {imagenet: 3.0e-4}
+lr_check:
+  inits: [imagenet]
+  extend: {}

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="880" height="300" fill="#ffffff"/>
+  <!-- left panel -->
+  <text x="210" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">Image-level split</text>
+  <text x="210" y="50" text-anchor="middle" font-size="12.5" fill="#6b7280">slices of one scan go to both sides</text>
+  <g transform="translate(40,70)">
+    <text x="0" y="12" font-size="12.5" fill="#374151">Patient A</text>
+    <g transform="translate(75,0)">
+      <rect x="0" y="0" width="22" height="22" rx="3" fill="#2563eb"/><rect x="26" y="0" width="22" height="22" rx="3" fill="#f59e0b"/>
+      <rect x="52" y="0" width="22" height="22" rx="3" fill="#2563eb"/><rect x="78" y="0" width="22" height="22" rx="3" fill="#2563eb"/>
+      <rect x="104" y="0" width="22" height="22" rx="3" fill="#f59e0b"/><rect x="130" y="0" width="22" height="22" rx="3" fill="#2563eb"/>
+      <rect x="156" y="0" width="22" height="22" rx="3" fill="#2563eb"/><rect x="182" y="0" width="22" height="22" rx="3" fill="#2563eb"/>
+      <rect x="208" y="0" width="22" height="22" rx="3" fill="#f59e0b"/><rect x="234" y="0" width="22" height="22" rx="3" fill="#2563eb"/>
+    </g>
+    <text x="0" y="52" font-size="12.5" fill="#374151">Patient B</text>
+    <g transform="translate(75,40)">
+      <rect x="0" y="0" width="22" height="22" rx="3" fill="#f59e0b"/><rect x="26" y="0" width="22" height="22" rx="3" fill="#2563eb"/>
+      <rect x="52" y="0" width="22" height="22" rx="3" fill="#2563eb"/><rect x="78" y="0" width="22" height="22" rx="3" fill="#f59e0b"/>
+      <rect x="104" y="0" width="22" height="22" rx="3" fill="#2563eb"/><rect x="130" y="0" width="22" height="22" rx="3" fill="#2563eb"/>
+      <rect x="156" y="0" width="22" height="22" rx="3" fill="#2563eb"/><rect x="182" y="0" width="22" height="22" rx="3" fill="#f59e0b"/>
+      <rect x="208" y="0" width="22" height="22" rx="3" fill="#2563eb"/><rect x="234" y="0" width="22" height="22" rx="3" fill="#2563eb"/>
+    </g>
+    <text x="0" y="92" font-size="12.5" fill="#374151">Patient C</text>
+    <g transform="translate(75,80)">
+      <rect x="0" y="0" width="22" height="22" rx="3" fill="#2563eb"/><rect x="26" y="0" width="22" height="22" rx="3" fill="#2563eb"/>
+      <rect x="52" y="0" width="22" height="22" rx="3" fill="#f59e0b"/><rect x="78" y="0" width="22" height="22" rx="3" fill="#2563eb"/>
+      <rect x="104" y="0" width="22" height="22" rx="3" fill="#2563eb"/><rect x="130" y="0" width="22" height="22" rx="3" fill="#f59e0b"/>
+      <rect x="156" y="0" width="22" height="22" rx="3" fill="#2563eb"/><rect x="182" y="0" width="22" height="22" rx="3" fill="#2563eb"/>
+      <rect x="208" y="0" width="22" height="22" rx="3" fill="#2563eb"/><rect x="234" y="0" width="22" height="22" rx="3" fill="#f59e0b"/>
+    </g>
+    <rect x="0" y="130" width="360" height="56" rx="8" fill="#fef3c7"/>
+    <text x="180" y="153" text-anchor="middle" font-size="13" fill="#92400e" font-weight="700">Patient-level AUC 0.94</text>
+    <text x="180" y="173" text-anchor="middle" font-size="12" fill="#92400e">nearest training slice from the same patient: 68%</text>
+  </g>
+  <!-- divider -->
+  <line x1="440" y1="25" x2="440" y2="275" stroke="#e5e7eb" stroke-width="2"/>
+  <!-- right panel -->
+  <text x="660" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">Patient-level split</text>
+  <text x="660" y="50" text-anchor="middle" font-size="12.5" fill="#6b7280">all slices of a patient stay on one side</text>
+  <g transform="translate(490,70)">
+    <text x="0" y="12" font-size="12.5" fill="#374151">Patient A</text>
+    <g transform="translate(75,0)" fill="#2563eb">
+      <rect x="0" y="0" width="22" height="22" rx="3"/><rect x="26" y="0" width="22" height="22" rx="3"/><rect x="52" y="0" width="22" height="22" rx="3"/>
+      <rect x="78" y="0" width="22" height="22" rx="3"/><rect x="104" y="0" width="22" height="22" rx="3"/><rect x="130" y="0" width="22" height="22" rx="3"/>
+      <rect x="156" y="0" width="22" height="22" rx="3"/><rect x="182" y="0" width="22" height="22" rx="3"/><rect x="208" y="0" width="22" height="22" rx="3"/><rect x="234" y="0" width="22" height="22" rx="3"/>
+    </g>
+    <text x="0" y="52" font-size="12.5" fill="#374151">Patient B</text>
+    <g transform="translate(75,40)" fill="#f59e0b">
+      <rect x="0" y="0" width="22" height="22" rx="3"/><rect x="26" y="0" width="22" height="22" rx="3"/><rect x="52" y="0" width="22" height="22" rx="3"/>
+      <rect x="78" y="0" width="22" height="22" rx="3"/><rect x="104" y="0" width="22" height="22" rx="3"/><rect x="130" y="0" width="22" height="22" rx="3"/>
+      <rect x="156" y="0" width="22" height="22" rx="3"/><rect x="182" y="0" width="22" height="22" rx="3"/><rect x="208" y="0" width="22" height="22" rx="3"/><rect x="234" y="0" width="22" height="22" rx="3"/>
+    </g>
+    <text x="0" y="92" font-size="12.5" fill="#374151">Patient C</text>
+    <g transform="translate(75,80)" fill="#2563eb">
+      <rect x="0" y="0" width="22" height="22" rx="3"/><rect x="26" y="0" width="22" height="22" rx="3"/><rect x="52" y="0" width="22" height="22" rx="3"/>
+      <rect x="78" y="0" width="22" height="22" rx="3"/><rect x="104" y="0" width="22" height="22" rx="3"/><rect x="130" y="0" width="22" height="22" rx="3"/>
+      <rect x="156" y="0" width="22" height="22" rx="3"/><rect x="182" y="0" width="22" height="22" rx="3"/><rect x="208" y="0" width="22" height="22" rx="3"/><rect x="234" y="0" width="22" height="22" rx="3"/>
+    </g>
+    <rect x="0" y="130" width="360" height="56" rx="8" fill="#dbeafe"/>
+    <text x="180" y="153" text-anchor="middle" font-size="13" fill="#1e3a8a" font-weight="700">Patient-level AUC 0.80</text>
+    <text x="180" y="173" text-anchor="middle" font-size="12" fill="#1e3a8a">no training slice comes from a test patient</text>
+  </g>
+  <!-- legend -->
+  <g transform="translate(300,272)" font-size="12.5" fill="#374151">
+    <rect x="0" y="-11" width="14" height="14" rx="3" fill="#2563eb"/><text x="20" y="1">training slice</text>
+    <rect x="140" y="-11" width="14" height="14" rx="3" fill="#f59e0b"/><text x="160" y="1">test slice</text>
+  </g>
+</svg>
